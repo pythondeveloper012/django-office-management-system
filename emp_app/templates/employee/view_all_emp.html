@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.employee-section{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    padding:50px 0;
+    color:white;
+}
+
+.container-box{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+
+.page-header{
+    text-align:center;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+.table thead{
+    background:#111;
+}
+
+.table tbody tr{
+    background:rgba(255,255,255,0.08);
+    transition:0.3s;
+}
+
+.table tbody tr:hover{
+    background:rgba(255,255,255,0.18);
+}
+
+.search-box{
+    border-radius:30px;
+    padding:8px 20px;
+    border:none;
+    outline:none;
+    width:250px;
+}
+
+.action-btn{
+    border-radius:20px;
+    padding:4px 12px;
+    font-size:14px;
+}
+</style>
+
+<div class="employee-section">
+<div class="container">
+<div class="container-box">
+
+<h2 class="page-header">
+Employee Records
+</h2>
+
+<!-- SEARCH + EXPORT -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<input type="text" id="searchInput" class="search-box"
+placeholder="Search Employee..."
+onkeyup="searchTable()">
+
+<div>
+<a href="{% url 'export_excel' %}" class="btn btn-primary btn-sm me-2">
+Export Excel
+</a>
+
+<a href="{% url 'export_pdf' %}" class="btn btn-danger btn-sm">
+Export PDF
+</a>
+</div>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-responsive">
+
+<table class="table table-bordered text-center align-middle" id="empTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Role</th>
+<th>Salary</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for emp in emps %}
+<tr>
+<td>{{ emp.id }}</td>
+
+<!-- 🔥 Clickable Name -->
+<td>
+<a href="{% url 'emp_detail' emp.id %}" class="text-white fw-semibold">
+{{ emp.first_name }} {{ emp.last_name }}
+</a>
+</td>
+
+<td>{{ emp.dept.name }}</td>
+<td>{{ emp.role.name }}</td>
+<td>{{ emp.salary }}</td>
+<td>{{ emp.phone }}</td>
+
+<!-- ACTION BUTTONS -->
+<td>
+
+<a href="{% url 'emp_detail' emp.id %}" 
+   class="btn btn-info btn-sm action-btn me-1">
+View
+</a>
+
+<a href="{% url 'edit_emp' emp.id %}" 
+   class="btn btn-primary btn-sm action-btn me-1">
+Edit
+</a>
+
+<a href="{% url 'delete_emp' emp.id %}" 
+   class="btn btn-danger btn-sm action-btn">
+Delete
+</a>
+
+</td>
+
+</tr>
+{% empty %}
+<tr>
+<td colspan="7">No Employees Found</td>
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- SEARCH SCRIPT -->
+<script>
+function searchTable(){
+let input = document.getElementById("searchInput");
+let filter = input.value.toLowerCase();
+let table = document.getElementById("empTable");
+let tr = table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+let td = tr[i].getElementsByTagName("td");
+let found = false;
+
+for(let j=0;j<td.length;j++){
+if(td[j]){
+let text = td[j].innerText.toLowerCase();
+if(text.indexOf(filter) > -1){
+found = true;
+}
+}
+}
+
+tr[i].style.display = found ? "" : "none";
+}
+}
+</script>
+
+{% endblock %}

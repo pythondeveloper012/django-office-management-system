@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.report-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    padding: 60px 0;
+    color: white;
+}
+
+.report-card {
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-8px);
+}
+
+.present {
+    border-left: 6px solid #28a745;
+}
+
+.absent {
+    border-left: 6px solid #dc3545;
+}
+
+.leave {
+    border-left: 6px solid #ffc107;
+}
+
+.report-title {
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.count-number {
+    font-size: 40px;
+    font-weight: 700;
+}
+</style>
+
+<div class="report-section">
+
+<div class="container">
+
+<h2 class="text-center report-title">Attendance Report</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="report-card present text-center">
+<h5>Present</h5>
+<div class="count-number">{{ total_present }}</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="report-card absent text-center">
+<h5>Absent</h5>
+<div class="count-number">{{ total_absent }}</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="report-card leave text-center">
+<h5>Leave</h5>
+<div class="count-number">{{ total_leave }}</div>
+</div>
+</div>
+
+</div>
+
+<div class="text-center mt-5">
+<a href="/" class="btn btn-light px-4">Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+{% endblock %}

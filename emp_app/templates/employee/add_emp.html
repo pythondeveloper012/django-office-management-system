@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-semibold">
+            <i class="fa-solid fa-user-plus me-2 text-primary"></i>
+            Add New Employee
+        </h4>
+        <a href="{% url 'all_emp' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <!-- First Name -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">First Name</label>
+                    <input type="text" name="first_name" 
+                           class="form-control rounded-3"
+                           placeholder="Enter First Name" required>
+                </div>
+
+                <!-- Last Name -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Last Name</label>
+                    <input type="text" name="last_name" 
+                           class="form-control rounded-3"
+                           placeholder="Enter Last Name" required>
+                </div>
+
+                <!-- Password -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Password</label>
+                    <input type="password" name="password" 
+                           class="form-control rounded-3"
+                           placeholder="Enter Password" required>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Confirm Password</label>
+                    <input type="password" name="confirm_password" 
+                           class="form-control rounded-3"
+                           placeholder="Confirm Password" required>
+                </div>
+
+                <!-- Salary -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Salary</label>
+                    <input type="number" name="salary" 
+                           class="form-control rounded-3"
+                           placeholder="Enter Salary" required>
+                </div>
+
+                <!-- Bonus -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Bonus</label>
+                    <input type="number" name="bonus" 
+                           class="form-control rounded-3"
+                           placeholder="Enter Bonus">
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Phone</label>
+                    <input type="tel" name="phone" 
+                           class="form-control rounded-3"
+                           placeholder="Enter Phone Number" required>
+                </div>
+
+                <!-- Department -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Department</label>
+                    <select name="dept" class="form-select rounded-3" required>
+                        <option value="">Select Department</option>
+                        {% for dept in departments %}
+                            <option value="{{ dept.id }}">{{ dept.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Role -->
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">Role</label>
+                    <select name="role" class="form-select rounded-3" required>
+                        <option value="">Select Role</option>
+                        {% for role in roles %}
+                            <option value="{{ role.id }}">{{ role.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a href="{% url 'all_emp' %}" 
+                   class="btn btn-outline-secondary rounded-3">
+                    Cancel
+                </a>
+
+                <button type="submit" 
+                        class="btn btn-primary rounded-3 px-4">
+                    <i class="fa-solid fa-check me-1"></i>
+                    Add Employee
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

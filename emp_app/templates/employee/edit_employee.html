@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.page-bg{
+    background: linear-gradient(135deg,#141e30,#243b55);
+    min-height:100vh;
+    padding:60px 0;
+    font-family:Segoe UI;
+}
+
+.card-custom{
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    color:white;
+}
+
+.btn-custom{
+    border-radius:30px;
+}
+</style>
+
+<div class="page-bg">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<div class="card card-custom shadow-lg">
+
+<h3 class="text-center mb-4">Edit Employee</h3>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label class="form-label">First Name</label>
+<input type="text" name="first_name" class="form-control"
+value="{{ employee.first_name }}" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Last Name</label>
+<input type="text" name="last_name" class="form-control"
+value="{{ employee.last_name }}" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Salary</label>
+<input type="number" name="salary" class="form-control"
+value="{{ employee.salary }}" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Bonus</label>
+<input type="number" name="bonus" class="form-control"
+value="{{ employee.bonus }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Phone</label>
+<input type="text" name="phone" class="form-control"
+value="{{ employee.phone }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Hire Date</label>
+<input type="date" name="hire_date" class="form-control"
+value="{{ employee.hire_date|date:'Y-m-d' }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Department</label>
+<select name="dept" class="form-select">
+{% for dept in departments %}
+<option value="{{ dept.id }}"
+{% if dept.id == employee.dept.id %}selected{% endif %}>
+{{ dept.name }}
+</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Role</label>
+<select name="role" class="form-select">
+{% for role in roles %}
+<option value="{{ role.id }}"
+{% if role.id == employee.role.id %}selected{% endif %}>
+{{ role.name }}
+</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="col-12 mb-3">
+<label class="form-label">Change Photo</label>
+<input type="file" name="photo" class="form-control">
+</div>
+
+</div>
+
+<div class="text-center mt-4">
+<button type="submit" class="btn btn-success btn-custom px-4">
+Update Employee
+</button>
+
+<a href="{% url 'employee_profile' employee.id %}"
+class="btn btn-light btn-custom px-4">
+Cancel
+</a>
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Office Management System</h1>
+        <p class="text-muted fs-5">
+            Smart, Secure & Scalable Employee & Payroll Management Solution
+        </p>
+        <a href="{% url 'dashboard' %}" class="btn btn-primary px-4 mt-3">
+            Go to Dashboard
+        </a>
+    </div>
+
+
+    <!-- FEATURES SECTION -->
+    <div class="row g-4">
+
+        <!-- Employee Management -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-users fa-2x text-primary mb-3"></i>
+                    <h5 class="fw-semibold">Employee Management</h5>
+                    <p class="text-muted small">
+                        Add, update, remove and manage employee records efficiently.
+                    </p>
+                    <a href="{% url 'all_emp' %}" class="btn btn-primary btn-sm">
+                        Manage Employees
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Department Management -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-building fa-2x text-success mb-3"></i>
+                    <h5 class="fw-semibold">Departments</h5>
+                    <p class="text-muted small">
+                        Organize employees into structured departments.
+                    </p>
+                    <a href="{% url 'departments' %}" class="btn btn-success btn-sm">
+                        View Departments
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-calendar-check fa-2x text-warning mb-3"></i>
+                    <h5 class="fw-semibold">Attendance</h5>
+                    <p class="text-muted small">
+                        Mark and track daily employee attendance records.
+                    </p>
+                    <a href="{% url 'view_attendance' %}" class="btn btn-warning btn-sm">
+                        View Attendance
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payroll -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-money-check-dollar fa-2x text-danger mb-3"></i>
+                    <h5 class="fw-semibold">Payroll System</h5>
+                    <p class="text-muted small">
+                        Generate and manage monthly payroll efficiently.
+                    </p>
+                    <a href="{% url 'view_payroll' %}" class="btn btn-danger btn-sm">
+                        View Payroll
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-chart-column fa-2x text-info mb-3"></i>
+                    <h5 class="fw-semibold">Reports & Analytics</h5>
+                    <p class="text-muted small">
+                        Generate attendance and payroll reports with insights.
+                    </p>
+                    <a href="{% url 'attendance_report' %}" class="btn btn-info btn-sm text-white">
+                        View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Employee Quick Action -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-user-plus fa-2x text-secondary mb-3"></i>
+                    <h5 class="fw-semibold">Quick Add Employee</h5>
+                    <p class="text-muted small">
+                        Instantly register new employees into the system.
+                    </p>
+                    <a href="{% url 'add_emp' %}" class="btn btn-secondary btn-sm">
+                        Add Employee
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <hr class="mt-5">
+    <p class="text-center text-muted small">
+        © 2026 Office Management System | Designed & Developed by Muniba Rasool
+    </p>
+
+</div>
+
+{% endblock %}

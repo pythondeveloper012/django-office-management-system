@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Office Management System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #1e293b;
+        }
+
+        .sidebar h4 {
+            font-weight: 600;
+        }
+
+        .sidebar .nav-link {
+            color: #cbd5e1;
+            font-weight: 500;
+            border-radius: 8px;
+            padding: 10px 12px;
+            transition: 0.3s;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        .sidebar .nav-link.active {
+            background-color: #2563eb;
+            color: #fff;
+        }
+
+        .top-navbar {
+            background: white;
+            padding: 12px 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-area {
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <div class="sidebar text-white p-3">
+        <h4 class="text-center mb-4">Office Admin</h4>
+
+        <ul class="nav flex-column">
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'dashboard' %}" class="nav-link">
+                    <i class="fa-solid fa-chart-line me-2"></i> Dashboard
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'all_emp' %}" class="nav-link">
+                    <i class="fa-solid fa-users me-2"></i> Employees
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'departments' %}" class="nav-link">
+                    <i class="fa-solid fa-building me-2"></i> Departments
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'mark_attendance' %}" class="nav-link">
+                    <i class="fa-solid fa-calendar-check me-2"></i> Mark Attendance
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'view_attendance' %}" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list me-2"></i> View Attendance
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'create_payroll' %}" class="nav-link">
+                    <i class="fa-solid fa-money-check-dollar me-2"></i> Create Payroll
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="{% url 'view_payroll' %}" class="nav-link">
+                    <i class="fa-solid fa-file-invoice-dollar me-2"></i> View Payroll
+                </a>
+            </li>
+
+            <li class="nav-item mt-4">
+                <a href="{% url 'logout' %}" class="nav-link text-danger">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Main Section -->
+    <div class="w-100">
+
+        <!-- Top Navbar -->
+        <div class="top-navbar d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Dashboard Overview</h5>
+            <span class="text-muted">Welcome, Admin 👋</span>
+        </div>
+
+
+
+        
+        <!-- Page Content -->
+        <div class="content-area">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

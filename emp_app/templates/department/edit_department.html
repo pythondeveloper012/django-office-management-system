@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.edit-section{
+    min-height:100vh;
+    background:linear-gradient(135deg,#1f1c2c,#928dab);
+    padding:60px 0;
+    color:white;
+}
+
+.edit-card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:45px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    animation:fadeIn 0.6s ease-in-out;
+}
+
+.form-label{
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+    border:none;
+    transition:0.3s;
+}
+
+.form-control:focus{
+    box-shadow:0 0 0 3px rgba(255,255,255,0.4);
+}
+
+.btn-custom{
+    border-radius:30px;
+    padding:10px 25px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-update{
+    background:#28a745;
+    border:none;
+}
+
+.btn-update:hover{
+    background:#218838;
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.btn-cancel{
+    background:white;
+    color:#1f1c2c;
+}
+
+.btn-cancel:hover{
+    background:#f8f9fa;
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:768px){
+    .edit-card{
+        padding:30px;
+    }
+}
+</style>
+
+<div class="edit-section">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-6">
+
+<div class="edit-card">
+
+<h3 class="text-center mb-4 fw-bold">
+Edit Department
+</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-4">
+<label class="form-label">Department Name</label>
+<input type="text" name="name" class="form-control"
+value="{{ department.name }}" required>
+</div>
+
+<div class="text-center mt-4">
+
+<button type="submit" class="btn btn-update btn-custom me-3">
+Update
+</button>
+
+<a href="{% url 'departments' %}" class="btn btn-cancel btn-custom">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}
